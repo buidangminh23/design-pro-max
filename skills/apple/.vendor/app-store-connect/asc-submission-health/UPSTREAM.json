@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-submission-health",
   "name": "asc-submission-health",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+  "commit": "13194595ab6e438f3d2695101d654510c527731d",
   "path": "skills/asc-submission-health",
   "exclude": [],
   "license": {
@@ -12,7 +12,7 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-10-26",
+  "fetched": "2026-11-30",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
@@ -34,8 +34,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "e9c66fb0792807e39608a0eb624f70b5360b0b681d08e173fcaca6116b7c4dc1",
-      "bytes": 8810,
+      "sha256": "da25395583d17497cdabf06e5f6f884823db448a6090a18c6b0755e3bb0bbf8f",
+      "bytes": 9506,
       "executable": false
     },
     {
@@ -52,8 +52,8 @@
     },
     {
       "path": "references/readiness-repairs.md",
-      "sha256": "da7a126bed827512d1f3ea5e95945419a2cb34b96230f4e7035225ed1b9a22e3",
-      "bytes": 5934,
+      "sha256": "1115402d017b434579273dee371c61c3c6f7dc877fb406d3545640a5020969b4",
+      "bytes": 5988,
       "executable": false
     }
   ]

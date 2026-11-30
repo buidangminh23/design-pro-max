@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-testflight-orchestration",
   "name": "asc-testflight-orchestration",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+  "commit": "13194595ab6e438f3d2695101d654510c527731d",
   "path": "skills/asc-testflight-orchestration",
   "exclude": [],
   "license": {
@@ -12,7 +12,7 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-10-26",
+  "fetched": "2026-11-30",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
@@ -35,8 +35,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "1cf2ca07e46d7d845a03fd64ba69a17376a9973d91d7ea6ab92908a49c9fd311",
-      "bytes": 2172,
+      "sha256": "e6390dcb3ff246d4c9443dcbf20366a681e6f000b2236ebb5c53ed06c5ff8b8f",
+      "bytes": 2475,
       "executable": false
     }
   ]

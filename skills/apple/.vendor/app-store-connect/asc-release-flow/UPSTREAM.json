@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-release-flow",
   "name": "asc-release-flow",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+  "commit": "13194595ab6e438f3d2695101d654510c527731d",
   "path": "skills/asc-release-flow",
   "exclude": [],
   "license": {
@@ -12,7 +12,7 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-10-26",
+  "fetched": "2026-11-30",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
@@ -33,8 +33,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "0d8132e6cc1828aa5a2d0e10795a11951b9c913cebf68a4f37d91801abd04b97",
-      "bytes": 8117,
+      "sha256": "3f1de3ab7625c6cd63a9c5703312ea9921e197cbc730aeea3bb5ec8c1be7d53c",
+      "bytes": 8000,
       "executable": false
     },
     {
