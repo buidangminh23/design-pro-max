@@ -3,7 +3,7 @@
   "id": "swiftui-expert-skill",
   "name": "swiftui-expert-skill",
   "repo": "AvdLee/SwiftUI-Agent-Skill",
-  "commit": "204dba7c67256a8b707ee3fbc5759a824191974f",
+  "commit": "62bd760f005093d1e2e4de5db156e456a5f96400",
   "path": "skills/swiftui-expert-skill",
   "exclude": [
     "agents/**",
@@ -15,7 +15,7 @@
     "sha256": "8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155",
     "copyright": "Copyright (c) 2026 Antoine van der Lee"
   },
-  "fetched": "2026-10-06",
+  "fetched": "2026-11-30",
   "active": true,
   "activation": "None; active by default.",
   "prerequisites": [
@@ -84,8 +84,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "3b794f9cb46efb016eafcad2fcedce7127c74d60c50a949619e0bcd2bc38351f",
-      "bytes": 11637,
+      "sha256": "6fa1d5188176628a00e7f032298e640f5191185904e305983cc8a2fa6e2c31d5",
+      "bytes": 11976,
       "executable": false
     },
     {
@@ -132,8 +132,8 @@
     },
     {
       "path": "references/environment-patterns.md",
-      "sha256": "0425978dc6aceb1c009ff35ebd789caca6aae1315b39f3aacbd748f5b4a5a2e6",
-      "bytes": 7278,
+      "sha256": "7831c785cd76979075c42efc1ddc2b7a5e4e49c77cd80a7d6887562cd38bf6a5",
+      "bytes": 7538,
       "executable": false
     },
     {
@@ -156,8 +156,8 @@
     },
     {
       "path": "references/latest-apis.md",
-      "sha256": "19ba6a56dd5bf7f13c7c3032756a75a5ec04a56ca956a48c2ed4e6af530026b2",
-      "bytes": 25395,
+      "sha256": "efc6fc0b133dc0c6c762a65d0c02845d8e6acdb127264978dda7f289db53c802",
+      "bytes": 29530,
       "executable": false
     },
     {
@@ -180,8 +180,8 @@
     },
     {
       "path": "references/localization.md",
-      "sha256": "f6adcf85da40bd011e9aa585cd45cca96223f2d8f9ec4f55b5bda87c2538d574",
-      "bytes": 9920,
+      "sha256": "55f5831a3c319fa77997ff164c97051fcc2208f5e9321d1cecb11a0b8473fe5b",
+      "bytes": 9960,
       "executable": false
     },
     {
@@ -222,8 +222,8 @@
     },
     {
       "path": "references/scroll-patterns.md",
-      "sha256": "82bc253cccc9f4ff11fe7af49259246dfaf8ad4d06960c90dfdeacaa97ab5bd6",
-      "bytes": 10839,
+      "sha256": "a85f576ef2bce2d9128b92d8aad7c72348ebeb70bb3acf0184359414d156b850",
+      "bytes": 10837,
       "executable": false
     },
     {
@@ -240,8 +240,8 @@
     },
     {
       "path": "references/state-management.md",
-      "sha256": "49a0e00334f94176d5c5a4835061238fdbc9c67dd8dce73b847718eab8a1c5a2",
-      "bytes": 22009,
+      "sha256": "48e51e8adedb0183c72c156a19aea5503014ebc159da4bb9a4a1359336048b33",
+      "bytes": 24064,
       "executable": false
     },
     {
@@ -264,20 +264,20 @@
     },
     {
       "path": "references/trace-analysis.md",
-      "sha256": "7b0aba8e633a079bad03597c51657fc9b744035ea064fe4198b55e41e5ec4bc1",
-      "bytes": 14415,
+      "sha256": "9f918c023bacf90595b6b078ecf5d62d8df3a4493cd4f2b3ca87f5361144e95d",
+      "bytes": 16948,
       "executable": false
     },
     {
       "path": "references/trace-recording.md",
-      "sha256": "8035631402352b8682ef64155ee7462365de5eea0dd2de7dbcda61bfaa8541a9",
-      "bytes": 5939,
+      "sha256": "26fa85302340800af67cb89902c1c95920f387f8d0fafd08cc97ecc19f43fbfc",
+      "bytes": 7078,
       "executable": false
     },
     {
       "path": "references/view-structure.md",
-      "sha256": "bf5716d78c7fc460b849d55aa8347716ec7ab8049b95900b10d5d888da10248b",
-      "bytes": 28979,
+      "sha256": "9e38aebe65bb9576ee6d2a41613943f7f790783c3fd795d23850e2158035df1d",
+      "bytes": 29112,
       "executable": false
     },
     {
@@ -288,8 +288,8 @@
     },
     {
       "path": "scripts/analyze_trace.py",
-      "sha256": "f40d49cfd4b5afcea717560787c34dcef1574f831a55a7d846303910df539636",
-      "bytes": 10155,
+      "sha256": "28b18e2084d22ed43405de44798941c07443f5cd7b828e243a073546814b8519",
+      "bytes": 10340,
       "executable": false
     },
     {
@@ -348,8 +348,8 @@
     },
     {
       "path": "scripts/instruments_parser/xctrace.py",
-      "sha256": "b680bddb80d7f63ff97b7ba69b1c9ddda57d4080d601e9a1a47f09e81c2870ce",
-      "bytes": 3607,
+      "sha256": "aea84c39cb9edc4e28ed3e57a974bd2d88097e0bc8985f46231ab569595441fb",
+      "bytes": 5182,
       "executable": false
     },
     {

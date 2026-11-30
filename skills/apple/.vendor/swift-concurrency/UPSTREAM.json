@@ -3,7 +3,7 @@
   "id": "swift-concurrency",
   "name": "swift-concurrency",
   "repo": "AvdLee/Swift-Concurrency-Agent-Skill",
-  "commit": "d5770817d2622e1585b1f7eaebc791a9cb0959c8",
+  "commit": "3b1580d8398e0b5408b3bf0bada0e941a1cfc642",
   "path": "skills/swift-concurrency",
   "exclude": [
     "agents/**",
@@ -15,7 +15,7 @@
     "sha256": "8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155",
     "copyright": "Copyright (c) 2026 Antoine van der Lee"
   },
-  "fetched": "2026-10-06",
+  "fetched": "2026-11-30",
   "active": true,
   "activation": "None; active by default.",
   "prerequisites": [
@@ -105,8 +105,8 @@
     },
     {
       "path": "references/observation.md",
-      "sha256": "940c085d43e2e067848d7caf95731fb1335c3f16f83ebe43b06549021a29f1b1",
-      "bytes": 14212,
+      "sha256": "5f08a877b7e29220acbbbec4cecdea5e3a0daa55b4fcdc390d0d46547ac33d8b",
+      "bytes": 14420,
       "executable": false
     },
     {
