@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-07
+
+### Changed
+
+- Weekly vendor sync (#25): AvdLee/SwiftUI-Agent-Skill to `62bd760f0050`, AvdLee/Swift-Concurrency-Agent-Skill to `3b1580d8398e` and rorkai/app-store-connect-cli-skills to `13194595ab6e`, copied byte for byte. The manifests' line references (errata and Apple-text lines in `latest-apis.md`, risks, activation and prerequisites of eight asc parts) point at the moved lines again, two that were already stale on main are corrected, and the asc-signing-setup and asc-cli-usage risks follow the new upstream text.
+- The whats-new eval fixture `39-tauri-react-pager` moves to vite 8 with `@vitejs/plugin-react` 6 (#24).
+
 ### Fixed
 
 - Ledger freshness (#26). Firefox 159, released 2026-10-27, ships CSS scroll timelines in stable, so TQ-14 is marked corrected: the feature is Baseline newly available since that date, and launch-scroll now says Firefox 158 and older get the static layout. The LS-WARN-SUPPORTS statement and probe-scene's hint name a browser without scroll timelines instead of Firefox. The av1 snapshot of PV-24 follows caniuse's new version key (`17.0 partial`); the data itself did not change.
