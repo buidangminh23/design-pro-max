@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-metadata-sync",
   "name": "asc-metadata-sync",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+  "commit": "13194595ab6e438f3d2695101d654510c527731d",
   "path": "skills/asc-metadata-sync",
   "exclude": [],
   "license": {
@@ -12,7 +12,7 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-10-26",
+  "fetched": "2026-11-30",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
@@ -23,7 +23,7 @@
     "A push changes the live App Store listing."
   ],
   "errata": [
-    "SKILL.md:160 gives keywords as '100 comma-separated characters'; Apple counts 100 bytes, which matters for multi-byte text such as Vietnamese."
+    "SKILL.md:191 gives keywords as '100 comma-separated characters'; Apple counts 100 bytes, which matters for multi-byte text such as Vietnamese."
   ],
   "appleText": [],
   "files": [
@@ -35,14 +35,14 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "95a53c4d08691bdc272171544f1a4a9e5a997f6c5efd6712cd40d9db8625d5f9",
-      "bytes": 9574,
+      "sha256": "f71e69b5848a808668d8d0fe05d096754cd3fc4e8e90860ae530268f475a32d0",
+      "bytes": 10205,
       "executable": false
     },
     {
       "path": "references/asset-library.md",
-      "sha256": "b6731a96f7dcd9b30f065f95f479030c200bf37c0fb870a91135f2f0ab2d5d78",
-      "bytes": 4392,
+      "sha256": "d18af70a9b8863f82db330a14e1ee0d933f35a598621469b8f9540f038fb45ad",
+      "bytes": 4502,
       "executable": false
     }
   ]

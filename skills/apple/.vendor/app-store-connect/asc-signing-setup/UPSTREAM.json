@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-signing-setup",
   "name": "asc-signing-setup",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+  "commit": "13194595ab6e438f3d2695101d654510c527731d",
   "path": "skills/asc-signing-setup",
   "exclude": [],
   "license": {
@@ -12,7 +12,7 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-10-26",
+  "fetched": "2026-11-30",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
@@ -23,7 +23,7 @@
     "An Apple ID web session for App Groups."
   ],
   "risks": [
-    "Revokes certificates, deletes profiles and pushes signing material (SKILL.md:66-85) behind --confirm only; it says to review the plan (:137) but never to ask the user."
+    "Revokes certificates, APNs and Sign in with Apple keys, deletes profiles and pushes signing material (SKILL.md:66-99) behind --confirm; it says to act only on what the user names (:66, :86) and to review the plan (:151), so confirm each revoke or delete with the user first."
   ],
   "errata": [],
   "appleText": [],
@@ -36,8 +36,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "7197b0780904541a62e3ae4949c89425d2dab276b2486285922775de6a81d16a",
-      "bytes": 9161,
+      "sha256": "c641b31e59962650f713641edc960aa1cf2e748e8757bfcbdd1e620e46a86310",
+      "bytes": 10991,
       "executable": false
     }
   ]

@@ -4,7 +4,7 @@
     {
       "id": "swiftui-expert-skill",
       "repo": "AvdLee/SwiftUI-Agent-Skill",
-      "commit": "204dba7c67256a8b707ee3fbc5759a824191974f",
+      "commit": "62bd760f005093d1e2e4de5db156e456a5f96400",
       "path": "skills/swiftui-expert-skill",
       "exclude": [
         "agents/**",
@@ -20,8 +20,8 @@
         "references/iphone-duo.md:69 points to RocketSim, a paid third-party app; install it only when the user asks."
       ],
       "errata": [
-        "references/latest-apis.md:381, :386 and :418 use APIs that are absent from Apple's documentation index (checked 2026-10-06).",
-        "references/latest-apis.md:402 and :406: .concentric is not a RoundedCornerStyle.",
+        "references/latest-apis.md:428, :433 and :465 use APIs that are absent from Apple's documentation index (checked 2026-10-06).",
+        "references/latest-apis.md:449 and :453: .concentric is not a RoundedCornerStyle.",
         "references/toolbar-patterns.md:33 uses .navigationBarLeading, which Apple's documentation marks as deprecated; use .topBarLeading.",
         "references/latest-apis.md:5 points to a maintenance skill (.agents/skills/update-swiftui-apis) that does not ship with this part; ignore that instruction."
       ],
@@ -40,7 +40,7 @@
         },
         {
           "file": "references/latest-apis.md",
-          "lines": "312, 346, 371, 390, 421, 435, 453, 473, 479",
+          "lines": "359, 393, 418, 437, 468, 482, 500, 524, 530",
           "source": "https://developer.apple.com/videos/",
           "reason": "WWDC session titles, cited as sources."
         },
@@ -73,7 +73,7 @@
     {
       "id": "swift-concurrency",
       "repo": "AvdLee/Swift-Concurrency-Agent-Skill",
-      "commit": "d5770817d2622e1585b1f7eaebc791a9cb0959c8",
+      "commit": "3b1580d8398e0b5408b3bf0bada0e941a1cfc642",
       "path": "skills/swift-concurrency",
       "exclude": [
         "agents/**",
@@ -318,7 +318,7 @@
     {
       "id": "app-store-connect/asc-cli-usage",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-cli-usage",
       "exclude": [],
       "active": false,
@@ -328,7 +328,7 @@
         "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
       ],
       "risks": [
-        "`asc web api-keys create --output-dir ./keys` (SKILL.md:59-62) writes a private key into the working folder; keep keys outside any repository.",
+        "`asc web api-keys create` (SKILL.md:78-81) writes a private key to --output-dir; the example now uses $HOME/.asc/keys, so keep any other directory outside every repository too.",
         "asc sends telemetry by default; run it with ASC_TELEMETRY_DISABLED=1.",
         "Never run `asc install-skills`: it installs the same 25 skill names at an older commit."
       ],
@@ -340,7 +340,7 @@
     {
       "id": "app-store-connect/asc-id-resolver",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-id-resolver",
       "exclude": [],
       "active": false,
@@ -356,7 +356,7 @@
     {
       "id": "app-store-connect/asc-app-create-ui",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-app-create-ui",
       "exclude": [],
       "active": false,
@@ -382,7 +382,7 @@
     {
       "id": "app-store-connect/asc-signing-setup",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-signing-setup",
       "exclude": [],
       "active": false,
@@ -395,7 +395,7 @@
         "An Apple ID web session for App Groups."
       ],
       "risks": [
-        "Revokes certificates, deletes profiles and pushes signing material (SKILL.md:66-85) behind --confirm only; it says to review the plan (:137) but never to ask the user."
+        "Revokes certificates, APNs and Sign in with Apple keys, deletes profiles and pushes signing material (SKILL.md:66-99) behind --confirm; it says to act only on what the user names (:66, :86) and to review the plan (:151), so confirm each revoke or delete with the user first."
       ],
       "errata": [],
       "appleText": []
@@ -403,7 +403,7 @@
     {
       "id": "app-store-connect/asc-xcode-build",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-xcode-build",
       "exclude": [],
       "active": false,
@@ -423,7 +423,7 @@
     {
       "id": "app-store-connect/asc-build-lifecycle",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-build-lifecycle",
       "exclude": [],
       "active": false,
@@ -433,8 +433,8 @@
         "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
       ],
       "risks": [
-        "`builds expire-all` (dry run, then --confirm, SKILL.md:29-33) stops testing for testers.",
-        "SKILL.md:25 also submits with `publish appstore --submit --confirm`."
+        "`builds expire-all` (dry run, then --confirm, SKILL.md:30-34) stops testing for testers.",
+        "SKILL.md:26 also submits with `publish appstore --submit --confirm`."
       ],
       "errata": [],
       "appleText": []
@@ -442,7 +442,7 @@
     {
       "id": "app-store-connect/asc-testflight-orchestration",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-testflight-orchestration",
       "exclude": [],
       "active": false,
@@ -452,7 +452,7 @@
         "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
       ],
       "risks": [
-        "Emails tester invitations and distributes builds (SKILL.md:21-26); only removing groups needs --confirm."
+        "Emails tester invitations and distributes builds (SKILL.md:22-28); only removing groups needs --confirm."
       ],
       "errata": [
         "Omits that the first build in an external group needs Beta App Review (`builds add-groups ... --submit --confirm`, asc CLI README:281) and test information."
@@ -462,7 +462,7 @@
     {
       "id": "app-store-connect/asc-crash-triage",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-crash-triage",
       "exclude": [],
       "active": false,
@@ -478,7 +478,7 @@
     {
       "id": "app-store-connect/asc-analytics-reports",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-analytics-reports",
       "exclude": [],
       "active": false,
@@ -497,7 +497,7 @@
     {
       "id": "app-store-connect/asc-submission-health",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-submission-health",
       "exclude": [],
       "active": false,
@@ -516,7 +516,7 @@
     {
       "id": "app-store-connect/asc-release-flow",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-release-flow",
       "exclude": [],
       "active": false,
@@ -534,7 +534,7 @@
     {
       "id": "app-store-connect/asc-metadata-sync",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-metadata-sync",
       "exclude": [],
       "active": false,
@@ -547,14 +547,14 @@
         "A push changes the live App Store listing."
       ],
       "errata": [
-        "SKILL.md:160 gives keywords as '100 comma-separated characters'; Apple counts 100 bytes, which matters for multi-byte text such as Vietnamese."
+        "SKILL.md:191 gives keywords as '100 comma-separated characters'; Apple counts 100 bytes, which matters for multi-byte text such as Vietnamese."
       ],
       "appleText": []
     },
     {
       "id": "app-store-connect/asc-localize-metadata",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-localize-metadata",
       "exclude": [],
       "active": false,
@@ -574,7 +574,7 @@
     {
       "id": "app-store-connect/asc-whats-new-writer",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-whats-new-writer",
       "exclude": [],
       "active": false,
@@ -594,7 +594,7 @@
     {
       "id": "app-store-connect/asc-aso-audit",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-aso-audit",
       "exclude": [],
       "active": false,
@@ -614,7 +614,7 @@
     {
       "id": "app-store-connect/asc-screenshot-resize",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-screenshot-resize",
       "exclude": [],
       "active": false,
@@ -635,7 +635,7 @@
     {
       "id": "app-store-connect/asc-shots-pipeline",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-shots-pipeline",
       "exclude": [],
       "active": false,
@@ -644,7 +644,7 @@
         "A paid Apple Developer Program account.",
         "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once).",
         "AXe and Koubou 0.20.0 (install Koubou in a virtual environment).",
-        "bash 4 or later for `declare -A` (SKILL.md:205, :252, :316); macOS /bin/bash is 3.2."
+        "bash 4 or later for `declare -A` (SKILL.md:214, :261, :325); macOS /bin/bash is 3.2."
       ],
       "risks": [
         "Uploading is off by default (upload_enabled false); turning it on uploads screenshots to App Store Connect."
@@ -657,7 +657,7 @@
     {
       "id": "app-store-connect/asc-notarization",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-notarization",
       "exclude": [],
       "active": false,
@@ -679,7 +679,7 @@
     {
       "id": "app-store-connect/asc-ad-hoc-distribution",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-ad-hoc-distribution",
       "exclude": [],
       "active": false,
@@ -699,7 +699,7 @@
     {
       "id": "app-store-connect/asc-workflow",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-workflow",
       "exclude": [],
       "active": false,
@@ -717,18 +717,18 @@
     {
       "id": "app-store-connect/asc-apple-ads",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-apple-ads",
       "exclude": [],
       "active": false,
-      "activation": "`command -v asc` succeeds, `asc ads auth status --validate` (SKILL.md:51) passes, and the user confirms a paid Apple Developer Program account; it uses Apple Ads OAuth, not the App Store Connect API key.",
+      "activation": "`command -v asc` succeeds, `asc ads auth status --validate` (SKILL.md:52) passes, and the user confirms a paid Apple Developer Program account; it uses Apple Ads OAuth, not the App Store Connect API key.",
       "prerequisites": [
         "A paid Apple Developer Program account.",
         "An Apple Ads account with an OAuth client ID and team ID.",
         "The asc CLI and jq."
       ],
       "risks": [
-        "Spends money; payloads with status PAUSED run without --confirm (SKILL.md:177).",
+        "Spends money; payloads with status PAUSED run without --confirm (SKILL.md:178).",
         "Ad accounts cannot be deleted.",
         "Its API claims were not checked against Apple Ads documentation."
       ],
@@ -738,7 +738,7 @@
     {
       "id": "app-store-connect/asc-ppp-pricing",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-ppp-pricing",
       "exclude": [],
       "active": false,
@@ -757,7 +757,7 @@
     {
       "id": "app-store-connect/asc-subscription-localization",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-subscription-localization",
       "exclude": [],
       "active": false,
@@ -776,7 +776,7 @@
     {
       "id": "app-store-connect/asc-revenuecat-catalog-sync",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-revenuecat-catalog-sync",
       "exclude": [],
       "active": false,
@@ -795,7 +795,7 @@
     {
       "id": "app-store-connect/asc-wall-submit",
       "repo": "rorkai/app-store-connect-cli-skills",
-      "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+      "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "path": "skills/asc-wall-submit",
       "exclude": [],
       "active": false,

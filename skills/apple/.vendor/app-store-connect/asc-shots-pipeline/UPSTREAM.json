@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-shots-pipeline",
   "name": "asc-shots-pipeline",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "0915e9da1016a6cc953659d43906dcf7839a4c52",
+  "commit": "13194595ab6e438f3d2695101d654510c527731d",
   "path": "skills/asc-shots-pipeline",
   "exclude": [],
   "license": {
@@ -12,14 +12,14 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-10-26",
+  "fetched": "2026-11-30",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
     "A paid Apple Developer Program account.",
     "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once).",
     "AXe and Koubou 0.20.0 (install Koubou in a virtual environment).",
-    "bash 4 or later for `declare -A` (SKILL.md:205, :252, :316); macOS /bin/bash is 3.2."
+    "bash 4 or later for `declare -A` (SKILL.md:214, :261, :325); macOS /bin/bash is 3.2."
   ],
   "risks": [
     "Uploading is off by default (upload_enabled false); turning it on uploads screenshots to App Store Connect."
@@ -37,8 +37,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "51b8ebd47bef5f86a999bd861d31c3d28bf3b564dda26296b77137bebda71b47",
-      "bytes": 11328,
+      "sha256": "05d69f9108f138f33a5a47908715e426df176027de77a826413f4d2725711dec",
+      "bytes": 12191,
       "executable": false
     }
   ]
