@@ -20,7 +20,7 @@
     "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
   ],
   "risks": [
-    "`asc web api-keys create --output-dir ./keys` (SKILL.md:59-62) writes a private key into the working folder; keep keys outside any repository.",
+    "`asc web api-keys create` (SKILL.md:78-81) writes a private key to --output-dir; the example now uses $HOME/.asc/keys, so keep any other directory outside every repository too.",
     "asc sends telemetry by default; run it with ASC_TELEMETRY_DISABLED=1.",
     "Never run `asc install-skills`: it installs the same 25 skill names at an older commit."
   ],

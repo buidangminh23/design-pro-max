@@ -19,7 +19,7 @@
     "A paid Apple Developer Program account.",
     "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once).",
     "AXe and Koubou 0.20.0 (install Koubou in a virtual environment).",
-    "bash 4 or later for `declare -A` (SKILL.md:205, :252, :316); macOS /bin/bash is 3.2."
+    "bash 4 or later for `declare -A` (SKILL.md:214, :261, :325); macOS /bin/bash is 3.2."
   ],
   "risks": [
     "Uploading is off by default (upload_enabled false); turning it on uploads screenshots to App Store Connect."

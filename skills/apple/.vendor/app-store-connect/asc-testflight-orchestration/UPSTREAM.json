@@ -20,7 +20,7 @@
     "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
   ],
   "risks": [
-    "Emails tester invitations and distributes builds (SKILL.md:21-26); only removing groups needs --confirm."
+    "Emails tester invitations and distributes builds (SKILL.md:22-28); only removing groups needs --confirm."
   ],
   "errata": [
     "Omits that the first build in an external group needs Beta App Review (`builds add-groups ... --submit --confirm`, asc CLI README:281) and test information."

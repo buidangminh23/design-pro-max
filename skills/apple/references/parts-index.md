@@ -18,7 +18,7 @@ Generated from `vendor/sources.json` by `node scripts/gen.mjs`; do not edit it b
 - Prerequisites:
   - None for SwiftUI code work.
   - Trace recording and analysis (scripts/record_trace.py, scripts/analyze_trace.py) need python3 and Xcode's xctrace; run them outside the agent sandbox, one trace at a time on 8 GB Macs.
-- Errata (4): `references/latest-apis.md:381, :386, :418`; `references/latest-apis.md:402, :406`; `references/toolbar-patterns.md:33`; `references/latest-apis.md:5`
+- Errata (4): `references/latest-apis.md:428, :433, :465`; `references/latest-apis.md:449, :453`; `references/toolbar-patterns.md:33`; `references/latest-apis.md:5`
 - Risks: 1
 - Record: `.vendor/swiftui-expert-skill/UPSTREAM.json` holds the full text of all of the above
 
@@ -286,7 +286,7 @@ Activation, unless a part below names its own: `command -v asc` succeeds, `asc a
 - Prerequisites:
   - A paid Apple Developer Program account.
   - The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once).
-- Errata (1): `SKILL.md:160`
+- Errata (1): `SKILL.md:191`
 - Risks: 1
 - Record: `.vendor/app-store-connect/asc-metadata-sync/UPSTREAM.json` holds the full text of all of the above
 
@@ -342,7 +342,7 @@ Activation, unless a part below names its own: `command -v asc` succeeds, `asc a
   - A paid Apple Developer Program account.
   - The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once).
   - AXe and Koubou 0.20.0 (install Koubou in a virtual environment).
-  - bash 4 or later for `declare -A` (SKILL.md:205, :252, :316); macOS /bin/bash is 3.2.
+  - bash 4 or later for `declare -A` (SKILL.md:214, :261, :325); macOS /bin/bash is 3.2.
 - Errata (1): one about the whole part
 - Risks: 1
 - Record: `.vendor/app-store-connect/asc-shots-pipeline/UPSTREAM.json` holds the full text of all of the above
@@ -387,7 +387,7 @@ Activation, unless a part below names its own: `command -v asc` succeeds, `asc a
 
 - Guide: `.vendor/app-store-connect/asc-apple-ads/SKILL.md`
 - Status: inactive until its activation check passes
-- Activation: `command -v asc` succeeds, `asc ads auth status --validate` (SKILL.md:51) passes, and the user confirms a paid Apple Developer Program account; it uses Apple Ads OAuth, not the App Store Connect API key.
+- Activation: `command -v asc` succeeds, `asc ads auth status --validate` (SKILL.md:52) passes, and the user confirms a paid Apple Developer Program account; it uses Apple Ads OAuth, not the App Store Connect API key.
 - Prerequisites:
   - A paid Apple Developer Program account.
   - An Apple Ads account with an OAuth client ID and team ID.

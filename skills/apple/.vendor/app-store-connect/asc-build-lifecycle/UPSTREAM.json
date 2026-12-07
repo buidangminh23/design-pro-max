@@ -20,8 +20,8 @@
     "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
   ],
   "risks": [
-    "`builds expire-all` (dry run, then --confirm, SKILL.md:29-33) stops testing for testers.",
-    "SKILL.md:25 also submits with `publish appstore --submit --confirm`."
+    "`builds expire-all` (dry run, then --confirm, SKILL.md:30-34) stops testing for testers.",
+    "SKILL.md:26 also submits with `publish appstore --submit --confirm`."
   ],
   "errata": [],
   "appleText": [],

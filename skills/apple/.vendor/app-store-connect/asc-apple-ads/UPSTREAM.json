@@ -14,14 +14,14 @@
   },
   "fetched": "2026-11-30",
   "active": false,
-  "activation": "`command -v asc` succeeds, `asc ads auth status --validate` (SKILL.md:51) passes, and the user confirms a paid Apple Developer Program account; it uses Apple Ads OAuth, not the App Store Connect API key.",
+  "activation": "`command -v asc` succeeds, `asc ads auth status --validate` (SKILL.md:52) passes, and the user confirms a paid Apple Developer Program account; it uses Apple Ads OAuth, not the App Store Connect API key.",
   "prerequisites": [
     "A paid Apple Developer Program account.",
     "An Apple Ads account with an OAuth client ID and team ID.",
     "The asc CLI and jq."
   ],
   "risks": [
-    "Spends money; payloads with status PAUSED run without --confirm (SKILL.md:177).",
+    "Spends money; payloads with status PAUSED run without --confirm (SKILL.md:178).",
     "Ad accounts cannot be deleted.",
     "Its API claims were not checked against Apple Ads documentation."
   ],

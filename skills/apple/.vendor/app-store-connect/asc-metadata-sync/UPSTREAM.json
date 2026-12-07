@@ -23,7 +23,7 @@
     "A push changes the live App Store listing."
   ],
   "errata": [
-    "SKILL.md:160 gives keywords as '100 comma-separated characters'; Apple counts 100 bytes, which matters for multi-byte text such as Vietnamese."
+    "SKILL.md:191 gives keywords as '100 comma-separated characters'; Apple counts 100 bytes, which matters for multi-byte text such as Vietnamese."
   ],
   "appleText": [],
   "files": [

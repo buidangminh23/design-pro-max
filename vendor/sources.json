@@ -20,8 +20,8 @@
         "references/iphone-duo.md:69 points to RocketSim, a paid third-party app; install it only when the user asks."
       ],
       "errata": [
-        "references/latest-apis.md:381, :386 and :418 use APIs that are absent from Apple's documentation index (checked 2026-10-06).",
-        "references/latest-apis.md:402 and :406: .concentric is not a RoundedCornerStyle.",
+        "references/latest-apis.md:428, :433 and :465 use APIs that are absent from Apple's documentation index (checked 2026-10-06).",
+        "references/latest-apis.md:449 and :453: .concentric is not a RoundedCornerStyle.",
         "references/toolbar-patterns.md:33 uses .navigationBarLeading, which Apple's documentation marks as deprecated; use .topBarLeading.",
         "references/latest-apis.md:5 points to a maintenance skill (.agents/skills/update-swiftui-apis) that does not ship with this part; ignore that instruction."
       ],
@@ -40,7 +40,7 @@
         },
         {
           "file": "references/latest-apis.md",
-          "lines": "312, 346, 371, 390, 421, 435, 453, 473, 479",
+          "lines": "359, 393, 418, 437, 468, 482, 500, 524, 530",
           "source": "https://developer.apple.com/videos/",
           "reason": "WWDC session titles, cited as sources."
         },
@@ -328,7 +328,7 @@
         "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
       ],
       "risks": [
-        "`asc web api-keys create --output-dir ./keys` (SKILL.md:59-62) writes a private key into the working folder; keep keys outside any repository.",
+        "`asc web api-keys create` (SKILL.md:78-81) writes a private key to --output-dir; the example now uses $HOME/.asc/keys, so keep any other directory outside every repository too.",
         "asc sends telemetry by default; run it with ASC_TELEMETRY_DISABLED=1.",
         "Never run `asc install-skills`: it installs the same 25 skill names at an older commit."
       ],
@@ -395,7 +395,7 @@
         "An Apple ID web session for App Groups."
       ],
       "risks": [
-        "Revokes certificates, deletes profiles and pushes signing material (SKILL.md:66-85) behind --confirm only; it says to review the plan (:137) but never to ask the user."
+        "Revokes certificates, APNs and Sign in with Apple keys, deletes profiles and pushes signing material (SKILL.md:66-99) behind --confirm; it says to act only on what the user names (:66, :86) and to review the plan (:151), so confirm each revoke or delete with the user first."
       ],
       "errata": [],
       "appleText": []
@@ -433,8 +433,8 @@
         "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
       ],
       "risks": [
-        "`builds expire-all` (dry run, then --confirm, SKILL.md:29-33) stops testing for testers.",
-        "SKILL.md:25 also submits with `publish appstore --submit --confirm`."
+        "`builds expire-all` (dry run, then --confirm, SKILL.md:30-34) stops testing for testers.",
+        "SKILL.md:26 also submits with `publish appstore --submit --confirm`."
       ],
       "errata": [],
       "appleText": []
@@ -452,7 +452,7 @@
         "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once)."
       ],
       "risks": [
-        "Emails tester invitations and distributes builds (SKILL.md:21-26); only removing groups needs --confirm."
+        "Emails tester invitations and distributes builds (SKILL.md:22-28); only removing groups needs --confirm."
       ],
       "errata": [
         "Omits that the first build in an external group needs Beta App Review (`builds add-groups ... --submit --confirm`, asc CLI README:281) and test information."
@@ -547,7 +547,7 @@
         "A push changes the live App Store listing."
       ],
       "errata": [
-        "SKILL.md:160 gives keywords as '100 comma-separated characters'; Apple counts 100 bytes, which matters for multi-byte text such as Vietnamese."
+        "SKILL.md:191 gives keywords as '100 comma-separated characters'; Apple counts 100 bytes, which matters for multi-byte text such as Vietnamese."
       ],
       "appleText": []
     },
@@ -644,7 +644,7 @@
         "A paid Apple Developer Program account.",
         "The asc CLI on PATH with an App Store Connect API key (the .p8 key downloads only once).",
         "AXe and Koubou 0.20.0 (install Koubou in a virtual environment).",
-        "bash 4 or later for `declare -A` (SKILL.md:205, :252, :316); macOS /bin/bash is 3.2."
+        "bash 4 or later for `declare -A` (SKILL.md:214, :261, :325); macOS /bin/bash is 3.2."
       ],
       "risks": [
         "Uploading is off by default (upload_enabled false); turning it on uploads screenshots to App Store Connect."
@@ -721,14 +721,14 @@
       "path": "skills/asc-apple-ads",
       "exclude": [],
       "active": false,
-      "activation": "`command -v asc` succeeds, `asc ads auth status --validate` (SKILL.md:51) passes, and the user confirms a paid Apple Developer Program account; it uses Apple Ads OAuth, not the App Store Connect API key.",
+      "activation": "`command -v asc` succeeds, `asc ads auth status --validate` (SKILL.md:52) passes, and the user confirms a paid Apple Developer Program account; it uses Apple Ads OAuth, not the App Store Connect API key.",
       "prerequisites": [
         "A paid Apple Developer Program account.",
         "An Apple Ads account with an OAuth client ID and team ID.",
         "The asc CLI and jq."
       ],
       "risks": [
-        "Spends money; payloads with status PAUSED run without --confirm (SKILL.md:177).",
+        "Spends money; payloads with status PAUSED run without --confirm (SKILL.md:178).",
         "Ad accounts cannot be deleted.",
         "Its API claims were not checked against Apple Ads documentation."
       ],

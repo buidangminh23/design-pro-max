@@ -26,8 +26,8 @@
     "references/iphone-duo.md:69 points to RocketSim, a paid third-party app; install it only when the user asks."
   ],
   "errata": [
-    "references/latest-apis.md:381, :386 and :418 use APIs that are absent from Apple's documentation index (checked 2026-10-06).",
-    "references/latest-apis.md:402 and :406: .concentric is not a RoundedCornerStyle.",
+    "references/latest-apis.md:428, :433 and :465 use APIs that are absent from Apple's documentation index (checked 2026-10-06).",
+    "references/latest-apis.md:449 and :453: .concentric is not a RoundedCornerStyle.",
     "references/toolbar-patterns.md:33 uses .navigationBarLeading, which Apple's documentation marks as deprecated; use .topBarLeading.",
     "references/latest-apis.md:5 points to a maintenance skill (.agents/skills/update-swiftui-apis) that does not ship with this part; ignore that instruction."
   ],
@@ -46,7 +46,7 @@
     },
     {
       "file": "references/latest-apis.md",
-      "lines": "312, 346, 371, 390, 421, 435, 453, 473, 479",
+      "lines": "359, 393, 418, 437, 468, 482, 500, 524, 530",
       "source": "https://developer.apple.com/videos/",
       "reason": "WWDC session titles, cited as sources."
     },
