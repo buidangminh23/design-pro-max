@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { braceExpand, diffOf, extract, hitHostLimit, hostCommand, linkOrCopy, makeClaudeHome, partOf, RUN_DEFAULTS, runProfile, scoreRouting, shellAccesses } from '../evals/harness.mjs';
+import { braceExpand, diffOf, extract, hitHostLimit, hostCommand, resolveCommand, linkOrCopy, makeClaudeHome, partOf, RUN_DEFAULTS, runProfile, scoreRouting, shellAccesses } from '../evals/harness.mjs';
 import { ROOT, removeTree, runScript, tempDir } from './helpers.mjs';
 
 const HARNESS = path.join(ROOT, 'evals', 'harness.mjs');
@@ -49,6 +49,46 @@ test('score leaves limit runs out of every bar, lists them as invalid and exits 
   fs.rmSync(path.join(out, 'traces', 'claude-with-r02.json'));
   fs.rmSync(path.join(out, 'traces', 'claude-with-n02.json'));
   assert.equal(runScript(HARNESS, ['score', '--out', out]).status, 0);
+});
+
+test('a run whose host never started is invalid, not a miss', (t) => {
+  const out = tempDir();
+  t.after(() => removeTree(out));
+  fs.mkdirSync(path.join(out, 'traces'));
+  const write = (trace) => fs.writeFileSync(path.join(out, 'traces', `${trace.id}.json`), JSON.stringify(trace));
+  write(extract(meta('codex', 'r01'), codexRun('cat skills/apple/SKILL.md')));
+  write(extract({ ...meta('codex', 'r02'), status: null, spawnError: 'ENOENT: spawnSync codex ENOENT' }, ''));
+  const { codex } = scoreRouting(out);
+  assert.deepEqual(codex.invalid, ['codex-with-r02']);
+  assert.equal(codex.runs, 1);
+  assert.equal(runScript(HARNESS, ['score', '--out', out]).status, 1);
+});
+
+test('a Claude run that was not signed in is invalid, not a miss', (t) => {
+  const out = tempDir();
+  t.after(() => removeTree(out));
+  fs.mkdirSync(path.join(out, 'traces'));
+  const write = (trace) => fs.writeFileSync(path.join(out, 'traces', `${trace.id}.json`), JSON.stringify(trace));
+  write(extract(meta('claude', 'r01'), claudeRun('Use NavigationStack.', { skill: 'apple' })));
+  write(extract(meta('claude', 'r02'), claudeRun('Not logged in · Please run /login', { isError: true })));
+  write(extract(meta('claude', 'r03'), claudeRun('Failed to authenticate: OAuth session expired and could not be refreshed', { isError: true })));
+  const { claude } = scoreRouting(out);
+  assert.deepEqual(claude.invalid.sort(), ['claude-with-r02', 'claude-with-r03']);
+  assert.equal(claude.recall.n, '1/1');
+});
+
+test('on Windows a host command runs the .exe or the .js behind its npm shim, elsewhere it is unchanged', () => {
+  assert.deepEqual(resolveCommand('codex', ['exec'], { platform: 'darwin' }), ['codex', ['exec']]);
+  const files = {
+    'C:\\npm\\codex.cmd': 'IF EXIST "%dp0%\\node.exe" (\n  SET "_prog=%dp0%\\node.exe"\n)\nendLocal & "%_prog%"  "%dp0%\\node_modules\\@openai\\codex\\bin\\codex.js" %*',
+    'C:\\npm\\claude.cmd': '"%dp0%\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe"   %*',
+    'C:\\bin\\tool.exe': '',
+  };
+  const options = { platform: 'win32', env: { PATH: 'C:\\bin;C:\\npm' }, exists: (file) => file in files, read: (file) => files[file] };
+  assert.deepEqual(resolveCommand('codex', ['exec', 'hi'], options), [process.execPath, ['C:\\npm\\node_modules\\@openai\\codex\\bin\\codex.js', 'exec', 'hi']]);
+  assert.deepEqual(resolveCommand('claude', ['-p'], options), ['C:\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe', ['-p']]);
+  assert.deepEqual(resolveCommand('tool', [], options), ['C:\\bin\\tool.exe', []]);
+  assert.throws(() => resolveCommand('missing', [], options), /not on PATH/);
 });
 
 const codexRun = (...commands) => commands.map((command) => JSON.stringify({ type: 'item.completed', item: { type: 'command_execution', command, exit_code: 0 } })).join('\n');
