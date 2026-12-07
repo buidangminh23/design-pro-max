@@ -76,7 +76,7 @@ This skill routes each task to one guide ("part"). Third-party parts are bundled
 | Demo clips rendered from code or recorded from the real app after a privacy pre-flight: HTML and CSS rebuilds rendered to MP4, WebM or transparent video, lazy embeds with pause; whether a still is enough; App Store app previews | `launch-video/PART.md` | active |
 | A web app on iPhone, iPad or Mac: home-screen web app or Capacitor or Tauri shell, the origin it loads, a stale URL in a built app, Basic Auth blank pages, cookies, WebKit tests | `web-shells/PART.md` | active |
 | Design or review a native app screen, component or flow against the Human Interface Guidelines: layout, type, color, Dark Mode, accessibility, components, patterns, inputs, widgets, Live Activities | `hig/PART.md` | active |
-| In-app What's New popups after an update: one card or a pager, image or looping video, once per version, a reopen item; SwiftUI, web, Tauri | `whats-new/PART.md` | active |
+| In-app What's New popups after an update: one card or a pager, image or looping video, once per version, a reopen item; building or reviewing one in SwiftUI, web, Tauri or Capacitor | `whats-new/PART.md` | active |
 | Running an always-on or remote Mac from an agent: SSH and the login Keychain, PATH, launchd jobs, TCC denials, root without a password, `.env` secrets, sleep and FileVault restarts, tools that fail only in the sandbox | `host-ops/PART.md` | active |
 | macOS menu bar apps and WidgetKit code: status items, MenuBarExtra menus and popovers, appearance redraws and high CPU, Edit Widget options through App Intents, placeholder widgets after an update, widget snapshots | `menubar-widgets/PART.md` | active |
 | Mac apps outside the App Store: signing, installers, casks, feeds | `desktop-distribution/PART.md` | active |
@@ -91,7 +91,7 @@ Routing notes:
 - App Store keywords are limited to 100 bytes, not characters.
 - A launch page with scenes or clips: a whole page starts at `launch-page/PART.md`; one scene or clip, even on a landing page, goes to `launch-scroll` or `launch-video`.
 - Running a Mac from an agent: `host-ops`; Xcode disk space stays the disk space row.
-- In-app What's New popups go to `whats-new`; App Store What's New text to asc-whats-new-writer; teaching one control is TipKit in `hig`.
+- In-app What's New popups go to `whats-new`, even inside a Tauri or Capacitor shell; App Store What's New text to asc-whats-new-writer; teaching one control is TipKit in `hig`.
 
 Not covered by any part:
 

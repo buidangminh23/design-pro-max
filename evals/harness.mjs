@@ -72,6 +72,29 @@ export function hitHostLimit(trace) {
 
 const runId = (host, condition, id) => `${host}-${condition}-${id}`;
 
+/** A run that never started or ended on the host's limit did no work, so it is not a result. */
+const noWork = (trace) => hitHostLimit(trace) || Boolean(trace.spawnError);
+
+/**
+ * The executable and arguments for a host command. Windows cannot spawn an npm .cmd shim without a shell, so there it
+ * looks the name up on PATH and runs the .exe directly, or the .js the shim starts with this Node.
+ */
+export function resolveCommand(cmd, args, { platform = process.platform, env = process.env, exists = fs.existsSync, read = (file) => fs.readFileSync(file, 'utf8') } = {}) {
+  if (platform !== 'win32') return [cmd, args];
+  const dirs = (env.PATH ?? env.Path ?? '').split(';').filter(Boolean);
+  for (const dir of dirs) {
+    const exe = path.win32.join(dir, `${cmd}.exe`);
+    if (exists(exe)) return [exe, args];
+    const shim = path.win32.join(dir, `${cmd}.cmd`);
+    if (!exists(shim)) continue;
+    const target = [...read(shim).matchAll(/"%dp0%\\([^"]+\.(?:exe|js))"/gi)].filter((match) => !/^node\.exe$/i.test(match[1])).at(-1);
+    if (!target) continue;
+    const file = path.win32.join(dir, target[1]);
+    return file.toLowerCase().endsWith('.exe') ? [file, args] : [process.execPath, [file, ...args]];
+  }
+  throw new Error(`${cmd} is not on PATH as an .exe or an npm .cmd shim`);
+}
+
 function sh(cmd, args, cwd) {
   const result = spawnSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
   if (result.status !== 0) throw new Error(`${cmd} ${args.join(' ')} failed: ${result.stderr}`);
@@ -184,10 +207,10 @@ function runSuite(options) {
     const dir = makeProject(options.host, options.condition, testCase, path.dirname(suite.file), install);
     const base = sh('git', ['rev-parse', 'HEAD'], dir).trim();
     const home = userInstall ? makeClaudeHome(options.condition) : null;
-    const [cmd, args] = hostCommand(options.host, testCase.prompt, suite, options.listing, profile);
+    const [cmd, args] = resolveCommand(...hostCommand(options.host, testCase.prompt, suite, options.listing, profile));
     const started = new Date().toISOString();
     const result = spawnSync(cmd, args, { cwd: dir, env: home ? { ...env, CLAUDE_CONFIG_DIR: home } : env, encoding: 'utf8', input: '', timeout: suite.timeout * 1000, killSignal: 'SIGTERM', maxBuffer: 512 * 1024 * 1024 });
-    const meta = { id, suite: options.suite, host: options.host, condition: options.condition, case: testCase.id, started, finished: new Date().toISOString(), status: result.status, signal: result.signal, timedOut: result.error?.code === 'ETIMEDOUT', projectDir: dir, listing: Boolean(options.listing), install: userInstall ? 'user' : 'project', model: profile.model, effort: profile.effort };
+    const meta = { id, suite: options.suite, host: options.host, condition: options.condition, case: testCase.id, started, finished: new Date().toISOString(), status: result.status, signal: result.signal, timedOut: result.error?.code === 'ETIMEDOUT', spawnError: result.error && result.error.code !== 'ETIMEDOUT' ? `${result.error.code ?? 'error'}: ${result.error.message}` : null, projectDir: dir, listing: Boolean(options.listing), install: userInstall ? 'user' : 'project', model: profile.model, effort: profile.effort };
     fs.writeFileSync(path.join(out, 'raw', `${id}.jsonl`), result.stdout ?? '');
     fs.writeFileSync(path.join(out, 'raw', `${id}.err`), result.stderr ?? '');
     if (options.suite !== 'routing') fs.writeFileSync(path.join(out, 'raw', `${id}.diff`), diffOf(dir, base));
@@ -197,6 +220,12 @@ function runSuite(options) {
     fs.rmSync(dir, { recursive: true, force: true });
     if (home) fs.rmSync(path.dirname(home), { recursive: true, force: true });
     process.stdout.write(`${id} status=${result.status} timedOut=${meta.timedOut} trigger=${trace.triggered} firstPart=${trace.firstPart ?? '-'}\n`);
+    if (meta.spawnError) {
+      process.stderr.write(`${id} did not start (${meta.spawnError}); the remaining cases were not run
+`);
+      process.exitCode = 1;
+      return;
+    }
     if (trace.hostLimit) {
       process.stderr.write(`${id} ended on the ${options.host} session or usage limit; the remaining cases were not run\n`);
       process.exitCode = 1;
@@ -525,6 +554,7 @@ export function extract(meta, stdout) {
   trace.contaminated = meta.condition === 'without' && (trace.triggered || trace.accesses.some((access) => access.kind === 'read'));
   trace.listedApple = Array.isArray(trace.listedSkills) ? trace.listedSkills.includes('apple') : null;
   trace.hostLimit = hitHostLimit(trace);
+  trace.spawnError = meta.spawnError ?? null;
   return { ...meta, ...trace };
 }
 
@@ -557,8 +587,8 @@ export function scoreRouting(out) {
   for (const host of ['claude', 'codex']) {
     const all = traces.filter((trace) => trace.host === host);
     if (!all.length) continue;
-    const invalid = all.filter(hitHostLimit);
-    const runs = all.filter((trace) => !hitHostLimit(trace));
+    const invalid = all.filter(noWork);
+    const runs = all.filter((trace) => !noWork(trace));
     const rows = runs.filter((trace) => byId.get(trace.case)?.kind === 'row');
     const near = runs.filter((trace) => byId.get(trace.case)?.kind === 'near-miss');
     const triggered = rows.filter((trace) => trace.triggered);
