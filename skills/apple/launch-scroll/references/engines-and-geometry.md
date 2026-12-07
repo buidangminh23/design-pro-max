@@ -47,7 +47,7 @@ Progress is 0 when the box's top meets the viewport's top and 1 when its bottom 
 - Register `--scene-progress` with `@property` as a number whose initial value is 1, so every browser without the feature shows the end state.
 - Inside `@supports (animation-timeline: view())` and a motion-allowed media query, give the box its travel and animate `--scene-progress` from 0 to 1 on `animation-timeline: view()` over `animation-range: contain 0% contain 100%`. For a box taller than the viewport that range is exactly the pinned stretch.
 - Add the short-viewport gate as a height media query in the same block: the stage's height plus the sticky offset.
-- Firefox stable has no scroll timelines (TQ-14), so it shows the static layout; check that layout there [LS-WARN-SUPPORTS].
+- Firefox has scroll timelines only from 159 (TQ-14); Firefox 158 and older show the static layout, so check that layout there [LS-WARN-SUPPORTS].
 
 ## Mapping progress to the stage
 

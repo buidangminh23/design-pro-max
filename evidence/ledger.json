@@ -375,8 +375,8 @@
       "method": "Queried the browser compatibility data and web-features status.",
       "confidence": "high",
       "remeasure": "Look up animation-timeline in MDN's compatibility tables.",
-      "status": "current",
-      "correction": null,
+      "status": "corrected",
+      "correction": "Firefox 159, released 2026-10-27, ships scroll timelines in stable, so the feature is Baseline newly available since that date; Firefox 158 and older still get the static layout (re-read from mdn/browser-compat-data and web-features on 2026-12-07).",
       "sourceSha": "2f1b0a6f1adfb582b3774f1afb87b84fbfd902a0a6a7eb2e1ee5f7ed16f1d155"
     },
     "TQ-23": {

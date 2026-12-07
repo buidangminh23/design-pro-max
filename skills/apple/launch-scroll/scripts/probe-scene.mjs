@@ -307,7 +307,7 @@ function checkGeometry(report, where, scene, samples) {
   }
   const travelVh = (travel / scene.viewport) * 100;
   report.check('LS-WARN-TRAVEL', travelVh >= LIMITS.travelMinVh && travelVh <= LIMITS.travelMaxVh, `${where}: travel`, `${Math.round(travelVh)}vh`, `${LIMITS.travelMinVh}-${LIMITS.travelMaxVh}vh`, 'warn');
-  if (scene.cssTimeline) report.warn('LS-WARN-SUPPORTS', `${where}: CSS scroll timeline`, 'not provable here', 'inside @supports over a static fallback, checked in Firefox');
+  if (scene.cssTimeline) report.warn('LS-WARN-SUPPORTS', `${where}: CSS scroll timeline`, 'not provable here', 'inside @supports over a static fallback, checked in a browser without scroll timelines');
 }
 
 async function waitForFilm(page, selector, index) {

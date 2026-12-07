@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- Ledger freshness (#26). Firefox 159, released 2026-10-27, ships CSS scroll timelines in stable, so TQ-14 is marked corrected: the feature is Baseline newly available since that date, and launch-scroll now says Firefox 158 and older get the static layout. The LS-WARN-SUPPORTS statement and probe-scene's hint name a browser without scroll timelines instead of Firefox. The av1 snapshot of PV-24 follows caniuse's new version key (`17.0 partial`); the data itself did not change.
+
 ## [0.3.0] - 2026-11-26
 
 ### Added
