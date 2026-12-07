@@ -72,8 +72,15 @@ export function hitHostLimit(trace) {
 
 const runId = (host, condition, id) => `${host}-${condition}-${id}`;
 
-/** A run that never started or ended on the host's limit did no work, so it is not a result. */
-const noWork = (trace) => hitHostLimit(trace) || Boolean(trace.spawnError);
+const NOT_SIGNED_IN = /\bnot logged in\b|\bplease run \/login\b|\bno_credential\b|\bfailed to authenticate\b/i;
+
+/** Whether the host refused to start the task because it had no sign-in, as in a config folder without credentials. */
+export function notSignedIn(trace) {
+  return NOT_SIGNED_IN.test(`${trace.finalText ?? ''}\n${trace.error ?? ''}`);
+}
+
+/** A run that never started, was not signed in or ended on the host's limit did no work, so it is not a result. */
+const noWork = (trace) => hitHostLimit(trace) || notSignedIn(trace) || Boolean(trace.spawnError);
 
 /**
  * The executable and arguments for a host command. Windows cannot spawn an npm .cmd shim without a shell, so there it
@@ -223,6 +230,11 @@ function runSuite(options) {
     if (meta.spawnError) {
       process.stderr.write(`${id} did not start (${meta.spawnError}); the remaining cases were not run
 `);
+      process.exitCode = 1;
+      return;
+    }
+    if (trace.notSignedIn) {
+      process.stderr.write(`${id}: ${options.host} is not signed in for this run${home ? ' (the --install user config folder has no credentials; on Windows and Linux use --install project)' : ''}; the remaining cases were not run\n`);
       process.exitCode = 1;
       return;
     }
@@ -555,6 +567,7 @@ export function extract(meta, stdout) {
   trace.listedApple = Array.isArray(trace.listedSkills) ? trace.listedSkills.includes('apple') : null;
   trace.hostLimit = hitHostLimit(trace);
   trace.spawnError = meta.spawnError ?? null;
+  trace.notSignedIn = notSignedIn(trace);
   return { ...meta, ...trace };
 }
 

@@ -64,6 +64,19 @@ test('a run whose host never started is invalid, not a miss', (t) => {
   assert.equal(runScript(HARNESS, ['score', '--out', out]).status, 1);
 });
 
+test('a Claude run that was not signed in is invalid, not a miss', (t) => {
+  const out = tempDir();
+  t.after(() => removeTree(out));
+  fs.mkdirSync(path.join(out, 'traces'));
+  const write = (trace) => fs.writeFileSync(path.join(out, 'traces', `${trace.id}.json`), JSON.stringify(trace));
+  write(extract(meta('claude', 'r01'), claudeRun('Use NavigationStack.', { skill: 'apple' })));
+  write(extract(meta('claude', 'r02'), claudeRun('Not logged in · Please run /login', { isError: true })));
+  write(extract(meta('claude', 'r03'), claudeRun('Failed to authenticate: OAuth session expired and could not be refreshed', { isError: true })));
+  const { claude } = scoreRouting(out);
+  assert.deepEqual(claude.invalid.sort(), ['claude-with-r02', 'claude-with-r03']);
+  assert.equal(claude.recall.n, '1/1');
+});
+
 test('on Windows a host command runs the .exe or the .js behind its npm shim, elsewhere it is unchanged', () => {
   assert.deepEqual(resolveCommand('codex', ['exec'], { platform: 'darwin' }), ['codex', ['exec']]);
   const files = {

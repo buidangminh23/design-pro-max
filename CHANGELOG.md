@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- Router: the whats-new row and the What's New line name Tauri and Capacitor shells and reviewing an existing popup, for the routing limits r59 and r60 recorded in v0.3.0.
+- `evals/harness.mjs` runs on Windows: it starts the .exe or the .js behind an npm .cmd shim, since Node cannot spawn the shim itself. A run that never started, or whose host was not signed in, stops the lane and is scored as invalid like a host-limit run; before, all three were scored as misses.
+
 ## [0.3.1] - 2026-12-07
 
 ### Changed
