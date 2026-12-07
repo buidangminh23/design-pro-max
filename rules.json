@@ -159,7 +159,7 @@
       "id": "LS-WARN-SUPPORTS",
       "part": "launch-scroll",
       "level": "warn",
-      "statement": "Put CSS scroll-driven animation inside @supports (animation-timeline: view()) over a finished static layout, and check that fallback in Firefox.",
+      "statement": "Put CSS scroll-driven animation inside @supports (animation-timeline: view()) over a finished static layout, and check that fallback in a browser without scroll timelines, such as Firefox 158.",
       "values": "inside @supports over the static layout",
       "evidence": ["TQ-14"],
       "check": "launch-scroll/scripts/probe-scene.mjs",

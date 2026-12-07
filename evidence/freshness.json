@@ -6,7 +6,7 @@
       "kind": "bcd",
       "path": "css/properties/animation-timeline.json",
       "feature": "css.properties.animation-timeline",
-      "snapshot": { "chrome": "115", "safari": "26", "firefox": "preview" }
+      "snapshot": { "chrome": "115", "safari": "26", "firefox": "159" }
     },
     {
       "id": "PV-24",
@@ -18,7 +18,7 @@
       "id": "PV-24",
       "kind": "caniuse",
       "feature": "av1",
-      "snapshot": { "safari": "17 partial", "ios_saf": "17.0 partial" }
+      "snapshot": { "safari": "17.0 partial", "ios_saf": "17.0 partial" }
     },
     {
       "id": "EC-10",
