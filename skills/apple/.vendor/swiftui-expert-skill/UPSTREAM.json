@@ -3,7 +3,7 @@
   "id": "swiftui-expert-skill",
   "name": "swiftui-expert-skill",
   "repo": "AvdLee/SwiftUI-Agent-Skill",
-  "commit": "62bd760f005093d1e2e4de5db156e456a5f96400",
+  "commit": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b",
   "path": "skills/swiftui-expert-skill",
   "exclude": [
     "agents/**",
@@ -15,7 +15,7 @@
     "sha256": "8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155",
     "copyright": "Copyright (c) 2026 Antoine van der Lee"
   },
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-14",
   "active": true,
   "activation": "None; active by default.",
   "prerequisites": [
@@ -84,8 +84,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "6fa1d5188176628a00e7f032298e640f5191185904e305983cc8a2fa6e2c31d5",
-      "bytes": 11976,
+      "sha256": "c17ae55afd427b19b80b8129bbbabb56d203ca432f74170f7852b5f3613a288e",
+      "bytes": 12515,
       "executable": false
     },
     {
@@ -228,8 +228,8 @@
     },
     {
       "path": "references/sheet-navigation-patterns.md",
-      "sha256": "48349b929e54bf2bbc7213cc20af8bb56d2bfa5de452b58a3ea9056dbb2d8ef6",
-      "bytes": 15380,
+      "sha256": "7e9961efcc068bfda48b44d9fdcb1e0edb4f6cf37b76f3cba03720dc551481e2",
+      "bytes": 18753,
       "executable": false
     },
     {
@@ -258,14 +258,14 @@
     },
     {
       "path": "references/toolbar-patterns.md",
-      "sha256": "e57a64be79177888325ece20a4f7cf74d0b2d8d7793b7a2cf8f20ed347bfb1a1",
-      "bytes": 10159,
+      "sha256": "ff1e8c364c4447848b45e8c599a596c96022f4b9b76b8d833a0fa265636a8972",
+      "bytes": 11104,
       "executable": false
     },
     {
       "path": "references/trace-analysis.md",
-      "sha256": "9f918c023bacf90595b6b078ecf5d62d8df3a4493cd4f2b3ca87f5361144e95d",
-      "bytes": 16948,
+      "sha256": "014a2038250cb8bdbea02195a0367a9d1ac645a3c78f2c1dadc8644433048c9f",
+      "bytes": 17897,
       "executable": false
     },
     {
