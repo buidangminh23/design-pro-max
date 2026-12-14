@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-ppp-pricing",
   "name": "asc-ppp-pricing",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "13194595ab6e438f3d2695101d654510c527731d",
+  "commit": "c4dde4ddd467f5d7361c7d712089905f4b27fac8",
   "path": "skills/asc-ppp-pricing",
   "exclude": [],
   "license": {
@@ -12,7 +12,7 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-14",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
@@ -34,8 +34,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "c2a1202d0d3947d26b53280cc4d7f7fb76615d632c5226f835582bb178583cb3",
-      "bytes": 18286,
+      "sha256": "0aa035d766d3f3c93f924211965cbae84e126a215b985e3b449e8cf835a385aa",
+      "bytes": 18127,
       "executable": false
     }
   ]
