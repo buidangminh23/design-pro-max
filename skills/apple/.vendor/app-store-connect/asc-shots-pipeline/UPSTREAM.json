@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-shots-pipeline",
   "name": "asc-shots-pipeline",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "13194595ab6e438f3d2695101d654510c527731d",
+  "commit": "6b09259f4a9dd976fbde810c83c71eec50cf0912",
   "path": "skills/asc-shots-pipeline",
   "exclude": [],
   "license": {
@@ -12,7 +12,7 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-21",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
@@ -37,8 +37,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "05d69f9108f138f33a5a47908715e426df176027de77a826413f4d2725711dec",
-      "bytes": 12191,
+      "sha256": "8134795053d463651021c66d59164b79ddea8f3dab5e96ab7c0ddf46bb97dede",
+      "bytes": 12442,
       "executable": false
     }
   ]

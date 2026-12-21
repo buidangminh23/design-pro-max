@@ -3,7 +3,7 @@
   "id": "swift-concurrency",
   "name": "swift-concurrency",
   "repo": "AvdLee/Swift-Concurrency-Agent-Skill",
-  "commit": "3b1580d8398e0b5408b3bf0bada0e941a1cfc642",
+  "commit": "73194a07a3f1ae43bcd0a2c985a9c49c0a8d371f",
   "path": "skills/swift-concurrency",
   "exclude": [
     "agents/**",
@@ -15,7 +15,7 @@
     "sha256": "8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155",
     "copyright": "Copyright (c) 2026 Antoine van der Lee"
   },
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-21",
   "active": true,
   "activation": "None; active by default.",
   "prerequisites": [
@@ -39,8 +39,8 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "8c667b2ff988251c7c291abe046b77d7b8fcfbe3b5ed36961e25e224b1ead491",
-      "bytes": 12852,
+      "sha256": "57f1cacdd09e1b7e78a1277ffaa3bfac1cf5229990b8af51dbc75c4ef78268c9",
+      "bytes": 13611,
       "executable": false
     },
     {
@@ -99,8 +99,8 @@
     },
     {
       "path": "references/migration.md",
-      "sha256": "9115da8228d3a19426869627c28b7ed444f8d783723039293cceb46a1fc1c570",
-      "bytes": 33770,
+      "sha256": "34904e110a8c51ff89a21594f57b81a81d2cfa75698c614435d8972f04bb3458",
+      "bytes": 34396,
       "executable": false
     },
     {
@@ -111,20 +111,20 @@
     },
     {
       "path": "references/performance.md",
-      "sha256": "dfd74c1c592ce42c520b54a309ba2b50e228608efa055fd6b597067e9ad71668",
-      "bytes": 15490,
+      "sha256": "350da803fed24e587565cb32b13a766be783bfa99201e7c4e8bb64905b75b97e",
+      "bytes": 16509,
       "executable": false
     },
     {
       "path": "references/sendable.md",
-      "sha256": "af8e026b3c205d3c3acb58bf9a59e456f063f564845f38020a91cac511a08ca8",
-      "bytes": 13603,
+      "sha256": "c6aaef1a073558310c5ca3a67887c8d92c390792421fe2f0513291db5fe03b0c",
+      "bytes": 13737,
       "executable": false
     },
     {
       "path": "references/tasks.md",
-      "sha256": "0401a762683454149d5ca532684901f4fb5597a6821acacc8d49d037db9a37e9",
-      "bytes": 17019,
+      "sha256": "5ff51dbc635af5422475eaed2cd2cb2f12c8e329365f80fe53c0f54de3a22836",
+      "bytes": 17126,
       "executable": false
     },
     {
@@ -135,8 +135,8 @@
     },
     {
       "path": "references/threading.md",
-      "sha256": "0a4e44bd27fdf852cf5f8f5aa64cfe15ba229fb7c885b3f69ed2afdbfac8752a",
-      "bytes": 16440,
+      "sha256": "89cb917d8add79a4b5d1ce82876a2bc86c8da1dfd0277b4923606f8451f0149f",
+      "bytes": 16578,
       "executable": false
     }
   ]
