@@ -12,6 +12,7 @@ skills/uxui-prompt/data/** -text linguist-vendored
 /.gitignore export-ignore
 /CONTRIBUTING.md export-ignore
 /designs export-ignore
+/docs export-ignore
 /evals export-ignore
 /evidence export-ignore
 /fixtures export-ignore

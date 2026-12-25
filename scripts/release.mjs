@@ -63,7 +63,7 @@ export const CARD_FILE = 'web-card.json';
 export const STAT_KEYS = ['guides', 'activeGuides', 'errorRules', 'failFixtures', 'evalCases', 'ledgerClaims'];
 export const VERSIONED_FILES = ['package.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.codex-plugin/plugin.json'];
 export const PUSH_ATTEMPTS = 3;
-export const REPO_ONLY = ['.github', '.claude-plugin', '.codex-plugin', '.gitattributes', '.gitignore', 'CONTRIBUTING.md', 'designs', 'evals', 'evidence', 'fixtures', 'package.json', 'rules.json', 'scripts', SHARED_DIR, 'test', 'vendor', 'web-card.json'];
+export const REPO_ONLY = ['.github', '.claude-plugin', '.codex-plugin', '.gitattributes', '.gitignore', 'CONTRIBUTING.md', 'designs', 'docs', 'evals', 'evidence', 'fixtures', 'package.json', 'rules.json', 'scripts', SHARED_DIR, 'test', 'vendor', 'web-card.json'];
 
 const VERSION = /^\d+\.\d+\.\d+$/;
 const TAG = /^v(\d+\.\d+\.\d+)$/;
