@@ -3,7 +3,7 @@
   "id": "app-store-connect/asc-metadata-sync",
   "name": "asc-metadata-sync",
   "repo": "rorkai/app-store-connect-cli-skills",
-  "commit": "13194595ab6e438f3d2695101d654510c527731d",
+  "commit": "6b09259f4a9dd976fbde810c83c71eec50cf0912",
   "path": "skills/asc-metadata-sync",
   "exclude": [],
   "license": {
@@ -12,7 +12,7 @@
     "sha256": "56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b",
     "copyright": "Copyright (c) 2026 Rudrank Riyam"
   },
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-21",
   "active": false,
   "activation": "`command -v asc` succeeds, `asc auth status --validate` passes, and the user confirms a paid Apple Developer Program account.",
   "prerequisites": [
@@ -35,14 +35,14 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "f71e69b5848a808668d8d0fe05d096754cd3fc4e8e90860ae530268f475a32d0",
-      "bytes": 10205,
+      "sha256": "2910f036080a966c9c9eb0b2931a5cdadbcbf72e4e830d974619c23a9fd58cde",
+      "bytes": 10813,
       "executable": false
     },
     {
       "path": "references/asset-library.md",
-      "sha256": "d18af70a9b8863f82db330a14e1ee0d933f35a598621469b8f9540f038fb45ad",
-      "bytes": 4502,
+      "sha256": "a8f44c1381ae0eaa4926717a52d6aae3c582381c38d96ce5aa63fd1d00f3aa95",
+      "bytes": 4717,
       "executable": false
     }
   ]
